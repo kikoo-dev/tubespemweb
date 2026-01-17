@@ -140,6 +140,11 @@
               <small class="text-muted">Biarkan kosong jika tidak ingin mengganti.</small>
             </div>
 
+            <div class="mb-4">
+              <label class="form-label">Dimensi (PxLxT)</label>
+              <input name="dimensi" value="{{ $produk->dimensi }}" type="text" class="form-control" placeholder="Contoh: 100x50x70 cm">
+            </div>
+
             @if($produk->gambar && count($produk->gambar) > 0)
               <div class="mb-4">
                 <label class="form-label">Kelola Galeri (Klik untuk hapus)</label>

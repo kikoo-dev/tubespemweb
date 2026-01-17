@@ -38,7 +38,8 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // 'root' => storage_path('app/public'), // Default Laravel
+            'root' => public_path('storage'),    // Shared Hosting Fix (Direct)
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
             'throw' => false,

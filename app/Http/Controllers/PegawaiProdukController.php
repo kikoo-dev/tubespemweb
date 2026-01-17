@@ -31,6 +31,7 @@ class PegawaiProdukController extends Controller
             'sku' => 'required|string|unique:produk,sku',
             'harga' => 'required|numeric',
             'berat_gram' => 'nullable|integer',
+            'dimensi' => 'nullable|string|max:100',
             'stok' => 'required|integer',
             'kategori_id' => 'required|integer',
             'gambar_utama' => 'nullable|image|max:2048',
@@ -40,6 +41,8 @@ class PegawaiProdukController extends Controller
 
         if ($request->hasFile('gambar_utama')) {
             $data['gambar_utama'] = $request->file('gambar_utama')->store('produk', 'public');
+        } else {
+            $data['gambar_utama'] = 'products/default.jpg';
         }
 
         $data['penambah_id'] = Auth::id();
@@ -48,6 +51,14 @@ class PegawaiProdukController extends Controller
         // ensure berat_gram has a value to satisfy strict DB schema
         if (!isset($data['berat_gram']) || $data['berat_gram'] === null) {
             $data['berat_gram'] = 0;
+        }
+
+        // Fix 500 Error: Provide default for required fields
+        if (empty($data['deskripsi'])) {
+            $data['deskripsi'] = '-';
+        }
+        if (empty($data['dimensi'])) {
+            $data['dimensi'] = '-';
         }
 
         $produk = Produk::create($data);
@@ -82,6 +93,7 @@ class PegawaiProdukController extends Controller
             'sku' => "required|string|unique:produk,sku,{$produk->id}",
             'harga' => 'required|numeric',
             'berat_gram' => 'nullable|integer',
+            'dimensi' => 'nullable|string|max:100',
             'stok' => 'required|integer',
             'kategori_id' => 'required|integer',
             'status' => 'required|in:aktif,nonaktif,habis',

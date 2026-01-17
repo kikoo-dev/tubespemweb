@@ -369,12 +369,12 @@
         <div class="col-md-3 mb-4">
           <h5>Kontak</h5>
           <p>Email: threed@furniturestore.com<br>
-          Telepon: +62 812 3456 7890</p>
+          Telepon: +62 895 6369 20905</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="mb-0">&copy; 2025 THREE D. Semua hak dilindungi.</p>
+      <p class="mb-0">&copy; 2026 THREE D. Semua hak dilindungi.</p>
     </div>
   </footer>
 

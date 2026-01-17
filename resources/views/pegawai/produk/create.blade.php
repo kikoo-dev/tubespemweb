@@ -134,6 +134,11 @@
               <input name="berat_gram" type="number" class="form-control" placeholder="Opsional">
             </div>
 
+            <div class="mb-4">
+              <label class="form-label">Dimensi (PxLxT)</label>
+              <input name="dimensi" type="text" class="form-control" placeholder="Contoh: 100x50x70 cm">
+            </div>
+
             <div class="mt-5 pt-3">
               <button type="submit" class="btn btn-primary btn-lg w-100 mb-3 shadow">
                 <i class="bi bi-check-lg me-2"></i> Publikasikan Produk

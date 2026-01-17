@@ -36,5 +36,8 @@ class TestUserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        // Generate 20 random users
+        User::factory()->count(20)->create();
     }
 }
